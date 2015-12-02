@@ -1,4 +1,3 @@
-#How it works?
 ##The simple_im has three parts.  
 **1. IM service.**  
 **2. Middleman server.**  
