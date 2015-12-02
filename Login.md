@@ -11,7 +11,7 @@
 3. [Http get offline request](#http_get_offline_request), use token to get offline messages.
 4. [Http get offline response](#http_get_offline_response), got offline messages.
 5. [IM login request](#im_login_request), connect IM server with id and device and token.
-6. [IM login response](#im_login_request), got response.
+6. [IM login response](#im_login_request), got response. If can't connect to IM, client can report failed and get new IP&Port, [HTTP report failed request](#http_report_failed_request).
 7. IM send msg_cache to client.
 8. [Http clean offline request](#http_clean_offline_request), use token to delete offline messages.
 9. [Http clean offline response](#http_clean_offline_response), delete offline messages.
@@ -86,4 +86,20 @@ curl --cacert priv/ssl/cowboy-ca.crt -X DELETE --cookie "token=3vPjUabByvMwBFR9t
 ##### <a name="http_clean_offline_response">response</a>:
 ```toml
 [[response]] status = 0
+```
+
+### report IM offline and get new IM service IP&Port
+##### <a name="http_report_failed_request">request</a>:
+curl --cacert priv/ssl/cowboy-ca.crt -X POST --cookie "token=3vPjUabByvMwBFR9tIeP0bDec4INGQ/T" -i https://localhost:8080/server/failed
+##### <a name="http_report_failed_response">response</a>:
+```toml
+[[response]]
+status = 3
+r = "IM is online"
+```
+```toml
+[[response]]
+status = 0
+server = "192.168.3.5"
+port = "1987"
 ```
