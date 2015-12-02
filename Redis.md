@@ -1,4 +1,9 @@
+#### Use redis as cache store for :
+1. online IM service IP&Port.
+2. offline message.
+3. client token & service relationship.
 
+## Redis data structure
 ### Offline message
 Type: LIST  
 Key: <<"offline_", UserId/binary>>  
