@@ -1,0 +1,29 @@
+```console
+cd simple_im
+rebar3 as prod_im release
+rebar3 as prod_http release
+rebar3 as prod_middleman release
+```
+
+Three apps for the system under `_build/<profile_name>/rel/<app_name>`. Copy them to the production server.
+
+First start the middleman:
+```console
+cd middleman/bin
+./middleman start
+```
+
+Second start the http:
+```console
+cd http/bin
+./http start
+```
+
+Then start the im:
+```console
+cd im/bin
+./im start
+```
+
+
+By default the logs of the system are in `/tmp/log/`, the config of each app are in `simple_im/config/<app_name>/sys.config`.
